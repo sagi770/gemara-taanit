@@ -95,10 +95,13 @@ test('the task says how to get the transcript and where to put it, and has no li
 })
 
 test('the files for code-gemach say it too, within its limits', () => {
-  const one = yaml(task({ ...ENTRY, issue: 7 }, closed)), { notes } = yaml(project(closed))
+  const one = yaml(task({ ...ENTRY, issue: 7 }, closed)), { notes, what } = yaml(project({ ...closed, title: 'שם ארוך של ספרייה '.repeat(10) }))
   const [, need] = /^\[עברית \(Hebrew\), "(.+)"\]$/.exec(one.needs)
   assert.ok(need.includes('התמלול') && need.length <= 40, need)
   assert.match(notes, /content\/transcripts\//)
+  for (const text of Object.values(what)) assert.ok(text.length >= 40 && text.length <= 200, `${text.length}: ${text}`)
+  assert.match(what.en, /transcripts aren't public/)
+  assert.match(what.he, /התמלולים עצמם לא ציבוריים/)
   assert.ok(notes.length <= 300, String(notes.length))
   for (const text of Object.values(one.summary)) assert.ok(text.length >= 60 && text.length <= 400, `${text.length}: ${text}`)
   assert.match(one.summary.en, /not public/)

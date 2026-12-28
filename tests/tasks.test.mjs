@@ -15,7 +15,7 @@ test('the text of a task holds what a volunteer needs, in Hebrew', () => {
   assert.ok(body.includes(expected(ENTRY.id)))
   assert.ok(body.includes('https://github.com/someone/lessons/blob/main/content/transcripts/2026-01-04.txt'))
   assert.ok(body.includes('npm run check -- 2026-01-04'))
-  assert.ok(body.includes('האישור האחרון, לפני שהסיכום עולה לאתר: הרב.'))
+  assert.ok(body.includes('האישור האחרון, לפני שהסיכום נכנס לספרייה: הרב.'))
   assert.ok(body.replace(/\s+/g, ' ').length > 600) // code-gemach doesn't list a shorter one
   // GitHub shows a Hebrew line in its right order only inside such a part, and a command only outside of it
   const outside = body.replace(/<div dir="rtl">\n\n[\s\S]*?\n\n<\/div>/g, '')
@@ -27,7 +27,7 @@ test('without an answer to "who approves" it says so, and a lesson without a dat
   const { title, body } = issue({ ...ENTRY, id: '007', date: null, seconds: 70 }, { ...CONFIG, approver: '' }, 10)
   assert.equal(title, 'לסכם שיעור מוקלט: שיעור ראשון, דקה אחת (007)')
   assert.ok(body.includes('השיעור נמשך דקה אחת'))
-  assert.ok(body.includes('האישור האחרון, לפני שהסיכום עולה לאתר: מי שמכיר את השיעור.'))
+  assert.ok(body.includes('האישור האחרון, לפני שהסיכום נכנס לספרייה: מי שמכיר את השיעור.'))
 })
 
 test('the files for code-gemach keep to its limits', () => {
