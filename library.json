@@ -12,5 +12,6 @@
   "transcripts": "התמלולים שאושרו לסיכום נמצאים [בתיקייה סגורה ב־Google Drive](https://drive.google.com/drive/folders/1-_FBE8Z0zZ66EbqUE-I0IO2uvTl8arBp). לוחצים שם על ״בקשת גישה״, וכותבים בהודעה את שם המשתמש ב־GitHub. שגיא טויל, שמנהל את הספרייה, מאשר, ואישור אחד מספיק לכל השיעורים.",
   "rights": "",
   "repo": "sagi770/gemara-taanit",
-  "credit": { "text": "נבנה ע״י שגיא טויל – הדרכה, ליווי והטמעת AI", "url": "https://x-technologies.co.il" }
+  "credit": { "text": "נבנה ע״י שגיא טויל – הדרכה, ליווי והטמעת AI", "url": "https://x-technologies.co.il" },
+  "issue": 2
 }
